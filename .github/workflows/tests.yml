@@ -26,7 +26,9 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-mlxl3"
           brew trust --tap 0xzknw/mlxl3
       - run: brew style 0xzknw/mlxl3
-      - run: brew audit --strict --online --tap 0xzknw/mlxl3
+      # A release not bumped yet is reported by livecheck below, not as an
+      # audit failure.
+      - run: brew audit --strict --online --except=livecheck_version --tap 0xzknw/mlxl3
       - run: brew livecheck --tap 0xzknw/mlxl3
       - name: bump.sh refuses an empty or failed livecheck
         run: |

@@ -40,7 +40,8 @@ jobs:
         run: |
           set -euo pipefail
           brew style 0xzknw/mlxl3
-          brew audit --strict --tap 0xzknw/mlxl3
+          # A release published after the bump is left to the next run.
+          brew audit --strict --except=livecheck_version --tap 0xzknw/mlxl3
 
       - name: Push
         run: |
