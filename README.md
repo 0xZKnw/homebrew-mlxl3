@@ -38,7 +38,9 @@ executable loads `@rpath/libmlx.dylib` from its own folder, and MLX finds
 
 ## Updates
 
-`.github/workflows/bump.yml` runs every three hours and on demand. It runs
+`.github/workflows/bump.yml` runs as soon as a stable MLXL3 release is
+published (started by `homebrew-tap.yml` in the main repository), every three
+hours as a fallback, and on demand. It runs
 `brew livecheck` on the tap, rewrites the version and SHA-256 of each outdated
 item with `brew bump-*-pr --write-only` (Homebrew downloads the new artifact to
 compute the checksum), commits one change per item, runs `brew style` and
