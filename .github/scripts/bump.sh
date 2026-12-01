@@ -35,6 +35,15 @@ while IFS=$'\t' read -r kind name latest; do
   else
     brew bump-formula-pr --write-only --no-audit --no-browse --version="$latest" "$tap/$name"
   fi
+  if [[ $kind == formula && $name == mlxl3 ]]; then
+    # Engine releases published from 2026-12-01 on are GPL-3.0-or-later
+    # (0xZKnw/mlxl3#239); earlier ones were MIT. Bumps only move forward.
+    perl -pi -e 's/^  license .*$/  license "GPL-3.0-or-later"/' Formula/mlxl3.rb
+    grep -qx '  license "GPL-3.0-or-later"' Formula/mlxl3.rb || {
+      echo "could not set the GPL license in Formula/mlxl3.rb" >&2
+      exit 1
+    }
+  fi
   git add -A -- Casks Formula
   git commit --quiet -m "$name $latest"
   bumped=$((bumped + 1))
