@@ -1,0 +1,50 @@
+name: Bump
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Use this checkout as the tap
+        run: |
+          set -euo pipefail
+          taps="$(brew --repository)/Library/Taps/0xzknw"
+          mkdir -p "$taps"
+          ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-mlxl3"
+          brew trust --tap 0xzknw/mlxl3
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump outdated formula and cask
+        run: bash .github/scripts/bump.sh 0xzknw/mlxl3
+
+      - name: Check the bumped files
+        run: |
+          set -euo pipefail
+          brew style 0xzknw/mlxl3
+          brew audit --strict --tap 0xzknw/mlxl3
+
+      - name: Push
+        run: |
+          set -euo pipefail
+          if [[ -n $(git log --oneline origin/main..HEAD) ]]; then
+            git push origin HEAD:main
+          fi
