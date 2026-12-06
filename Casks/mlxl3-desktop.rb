@@ -1,6 +1,6 @@
 cask "mlxl3-desktop" do
-  version "2.5.10,109"
-  sha256 "391a1e7050e8a9d2b74d623deed848fee45e01d801b529a30212e7dd40856e04"
+  version "2.5.12,111"
+  sha256 "3c2af897cfd59b44b1c579e16b9fdc3cee6f6267153ea864341bcf547979e92d"
 
   url "https://github.com/0xZKnw/mlxl3/releases/download/v#{version.csv.first}/MLXL3-Desktop-v#{version.csv.first}-b#{version.csv.second}-Apple-Silicon.dmg"
   name "MLXL3 Desktop"
