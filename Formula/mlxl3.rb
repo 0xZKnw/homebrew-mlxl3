@@ -1,9 +1,9 @@
 class Mlxl3 < Formula
   desc "EXL3 inference engine and OpenAI-compatible server for Apple Silicon"
   homepage "https://mlxl3.0xzknw.tech/"
-  url "https://github.com/0xZKnw/mlxl3/releases/download/engine-v2.0.60/MLXL3-Engine-v2.0.60-arm64.tar.gz"
-  version "2.0.60"
-  sha256 "16115e003767a3455eb4334c1030f1ee5c39b504c55c16365d02db1b988487cd"
+  url "https://github.com/0xZKnw/mlxl3/releases/download/engine-v2.0.62/MLXL3-Engine-v2.0.62-arm64.tar.gz"
+  version "2.0.62"
+  sha256 "2f1e2472dde99e07c7cc33a6196bafe640b8354ec27269808c382aa4d6e7d27a"
   license "GPL-3.0-or-later"
 
   # Desktop releases use v* tags; engine releases use engine-v* tags and are
