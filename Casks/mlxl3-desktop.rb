@@ -4,9 +4,9 @@ cask "mlxl3-desktop" do
   version "2.5.20,119"
   sha256 "5f2697e1d669059640bd7df2be520d9a975fe5642caf01141b1467d0496a207b"
 
-  url "https://github.com/0xZKnw/mlxl3/releases/download/v#{version.csv.first}/MLXL3-Desktop-v#{version.csv.first}-b#{version.csv.second}-Apple-Silicon.dmg"
-  name "MLXL3 Desktop"
+  url "https://github.com/0xZKnw/trellis/releases/download/v#{version.csv.first}/MLXL3-Desktop-v#{version.csv.first}-b#{version.csv.second}-Apple-Silicon.dmg"
   name "Trellis Desktop"
+  name "MLXL3 Desktop"
   desc "Run EXL3 and MLX language models locally"
   homepage "https://mlxl3.0xzknw.tech/"
 
