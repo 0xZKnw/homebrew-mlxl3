@@ -25,6 +25,7 @@ jobs:
           mkdir -p "$taps"
           ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-mlxl3"
           brew trust --tap 0xzknw/mlxl3
+      - run: brew ruby .github/scripts/check-bundles.rb
       - run: brew style 0xzknw/mlxl3
       # A release not bumped yet is reported by livecheck below, not as an
       # audit failure.
@@ -62,7 +63,9 @@ jobs:
       - name: Check the installed app
         run: |
           set -euo pipefail
+          version="$(brew info --cask --json=v2 0xzknw/mlxl3/mlxl3-desktop | jq -er '.casks[0].version')"
           app="/Applications/MLXL3 Desktop.app"
+          if (( ${version%%.*} >= 3 )); then app="/Applications/Trellis Desktop.app"; fi
           test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = io.mlxl3.desktop
           codesign --verify --deep --strict "$app"
       - run: brew uninstall --cask mlxl3-desktop && brew uninstall mlxl3
