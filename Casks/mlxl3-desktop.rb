@@ -1,9 +1,12 @@
+# frozen_string_literal: true
+
 cask "mlxl3-desktop" do
   version "2.5.20,119"
   sha256 "5f2697e1d669059640bd7df2be520d9a975fe5642caf01141b1467d0496a207b"
 
   url "https://github.com/0xZKnw/mlxl3/releases/download/v#{version.csv.first}/MLXL3-Desktop-v#{version.csv.first}-b#{version.csv.second}-Apple-Silicon.dmg"
   name "MLXL3 Desktop"
+  name "Trellis Desktop"
   desc "Run EXL3 and MLX language models locally"
   homepage "https://mlxl3.0xzknw.tech/"
 
@@ -28,7 +31,11 @@ cask "mlxl3-desktop" do
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
-  app "MLXL3 Desktop.app"
+  if version.major.to_i >= 3
+    app "Trellis Desktop.app"
+  else
+    app "MLXL3 Desktop.app"
+  end
 
   zap trash: [
     "~/Library/Application Support/io.mlxl3.desktop",
@@ -40,7 +47,7 @@ cask "mlxl3-desktop" do
   ]
 
   caveats <<~EOS
-    MLXL3 Desktop requires macOS 26.2 or later.
+    Desktop requires macOS 26.2 or later.
 
     The app is ad-hoc signed, not notarized. If macOS blocks the first launch,
     open System Settings → Privacy & Security and click "Open Anyway".
