@@ -8,7 +8,7 @@ cask "mlxl3-desktop" do
   name "Trellis Desktop"
   name "MLXL3 Desktop"
   desc "Run EXL3 and MLX language models locally"
-  homepage "https://mlxl3.0xzknw.tech/"
+  homepage "https://trellis.0xzknw.tech/"
 
   # Engine releases are published with --latest=false, so the latest GitHub
   # release is always a Desktop release. The build number only appears in the
