@@ -1,6 +1,6 @@
-# MLXL3 Homebrew tap
+# Trellis Desktop and MLXL3 CLI for Homebrew
 
-Homebrew formula and cask for [MLXL3](https://github.com/0xZKnw/mlxl3).
+Install [Trellis Desktop](https://github.com/0xZKnw/trellis) or the standalone MLXL3 engine on Apple Silicon.
 
 ## Install
 
@@ -23,6 +23,10 @@ The Desktop app is ad-hoc signed, not notarized: on first launch macOS may ask
 for approval in System Settings → Privacy & Security → Open Anyway. The app
 updates itself (`auto_updates true`), so `brew upgrade` skips it unless
 `--greedy` is passed. The `mlxl3` formula is upgraded by `brew upgrade`.
+
+## Moving from MLXL3 Desktop
+
+After the GitHub rename, installed MLXL3 2 and Trellis 3 previews may stop offering updates. Once version 3 appears in the cask, quit Desktop, back up your workspace and run `brew update` followed by `brew upgrade --cask --greedy 0xzknw/mlxl3/mlxl3-desktop`. The tap and command names stay the same. See the [migration guide](https://github.com/0xZKnw/trellis/blob/main/docs/desktop/trellis-v3.md) for manual installations.
 
 ## Contents
 
