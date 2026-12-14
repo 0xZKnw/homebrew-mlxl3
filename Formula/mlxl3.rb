@@ -3,7 +3,7 @@
 # Install the standalone MLXL3 engine for Trellis.
 class Mlxl3 < Formula
   desc "EXL3 inference engine and OpenAI-compatible server for Apple Silicon"
-  homepage "https://mlxl3.0xzknw.tech/"
+  homepage "https://trellis.0xzknw.tech/"
   url "https://github.com/0xZKnw/trellis/releases/download/engine-v2.0.64/MLXL3-Engine-v2.0.64-arm64.tar.gz"
   version "2.0.64"
   sha256 "c01e79597a4917c734f35fd5f30ef4653cd02b66121242ed0fe933765b204fd7"
