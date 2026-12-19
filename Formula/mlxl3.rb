@@ -4,9 +4,9 @@
 class Mlxl3 < Formula
   desc "EXL3 inference engine and OpenAI-compatible server for Apple Silicon"
   homepage "https://trellis.0xzknw.tech/"
-  url "https://github.com/0xZKnw/trellis/releases/download/engine-v3.0.3/MLXL3-Engine-v3.0.3-arm64.tar.gz"
-  version "3.0.3"
-  sha256 "668454ef358972a9f92847e3caf749c6196c3c90303451bcb48aecff2da6ac80"
+  url "https://github.com/0xZKnw/trellis/releases/download/engine-v3.0.4/MLXL3-Engine-v3.0.4-arm64.tar.gz"
+  version "3.0.4"
+  sha256 "40c818d7b3e596ac3a58f2141c072a2370fd165c80c9ccfe41169662edfc8fb0"
   license "GPL-3.0-or-later"
 
   # Desktop releases use v* tags; engine releases use engine-v* tags and are
