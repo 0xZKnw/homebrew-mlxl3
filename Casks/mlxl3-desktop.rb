@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "mlxl3-desktop" do
-  version "3.1.1,148"
-  sha256 "7ca6c321f56988b143d6f640f31f9f328e0c8b526325a26da97e4f717159e1ac"
+  version "3.1.2,149"
+  sha256 "662413c6c73842f6d1d8b4afce8787e403f7170d01e1b087895ce296b4fd1919"
 
   url "https://github.com/0xZKnw/trellis/releases/download/v#{version.csv.first}/MLXL3-Desktop-v#{version.csv.first}-b#{version.csv.second}-Apple-Silicon.dmg"
   name "Trellis Desktop"
